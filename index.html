@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>GreenCloud - Smart AI Architecture</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <style>
+        body { font-family: 'Inter', system-ui, sans-serif; background-color: #f8fafc; }
+        .glass { background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(12px); border: 1px solid rgba(226, 232, 240, 0.8); }
+        .pulse-dot { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+        @keyframes pulse { 0%, 100% { opacity: 1; transform: scale(1); } 50% { opacity: .5; transform: scale(1.5); } }
+        /* Toast Animation */
+        .toast-enter { transform: translateY(100%); opacity: 0; transition: all 0.3s cubic-bezier(0.68, -0.55, 0.265, 1.55); }
+        .toast-show { transform: translateY(0); opacity: 1; }
+    </style>
+</head>
+<body class="p-4 md:p-6 text-gray-800">
+
+    <div class="max-w-7xl mx-auto" id="app-container">
+        
+        <header class="mb-6 flex flex-col md:flex-row justify-between items-center glass p-5 rounded-2xl shadow-sm border-t-4 border-emerald-500">
+            <div class="flex items-center gap-4">
+                <div class="bg-emerald-100 p-3 rounded-full">
+                    <svg class="w-8 h-8 text-emerald-600" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19.428 15.428a2 2 0 00-1.022-.547l-2.387-.477a6 6 0 00-3.86.517l-.318.158a6 6 0 01-3.86.517L6.05 15.21a2 2 0 00-1.806.547M8 4h8l-1 1v5.172a2 2 0 00.586 1.414l5 5c1.26 1.26.367 3.414-1.415 3.414H4.828c-1.782 0-2.674-2.154-1.414-3.414l5-5A2 2 0 009 10.172V5L8 4z"></path></svg>
+                </div>
+                <div>
+                    <h1 class="text-2xl font-extrabold text-gray-900 tracking-tight">GreenCloud AI Engine</h1>
+                    <p class="text-sm text-gray-500 font-medium">Multi-Cloud Comparative Analytics & Sustainability</p>
+                </div>
+            </div>
+            <div class="mt-4 md:mt-0 flex gap-3 items-center">
+                <div class="hidden md:flex items-center gap-2 px-3 py-1 bg-green-50 border border-green-200 rounded-full text-xs font-bold text-green-700">
+                    <div class="w-2 h-2 bg-green-500 rounded-full pulse-dot"></div> System Online
+                </div>
+                <button onclick="downloadReport()" data-html2canvas-ignore class="bg-indigo-600 hover:bg-indigo-700 text-white px-5 py-2 rounded-xl text-sm font-bold shadow-lg transition-all flex items-center gap-2">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"></path></svg>
+                    Download Report
+                </button>
+            </div>
+        </header>
+
+        <div class="grid grid-cols-1 lg:grid-cols-4 gap-6">
+            
+            <div class="lg:col-span-1 space-y-6" data-html2canvas-ignore>
+                <div class="glass p-5 rounded-2xl shadow-sm">
+                    <h2 class="text-sm font-bold text-gray-800 border-b pb-2 mb-4 flex items-center gap-2">
+                        <svg class="w-4 h-4 text-gray-500" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"></path></svg>
+                        Resource Parameters
+                    </h2>
+                    
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Workload Profile</label>
+                            <select id="workload" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-emerald-500 outline-none transition-all">
+                                <option value="E-Commerce API">E-Commerce API (Balanced)</option>
+                                <option value="LLM Training">LLM AI Training (GPU Heavy)</option>
+                                <option value="Data Warehouse">Data Warehouse (Storage Heavy)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Compute (Hours/Mo)</label>
+                            <input type="number" id="compute" value="730" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-emerald-500 outline-none">
+                        </div>
+
+                        <div>
+                            <label class="block text-xs font-bold text-gray-500 uppercase tracking-wider mb-1">Data Storage (TB)</label>
+                            <input type="number" id="storage" value="5" step="0.1" class="w-full p-2.5 bg-gray-50 border border-gray-200 rounded-xl text-sm font-medium focus:ring-2 focus:ring-emerald-500 outline-none">
+                        </div>
+
+                        <button onclick="runComparisonEngine()" class="w-full mt-2 bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-600 hover:to-teal-700 text-white font-bold py-3 px-4 rounded-xl shadow-md transition-all transform hover:-translate-y-0.5 flex justify-center items-center gap-2">
+                            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+                            Analyze All Clouds
+                        </button>
+                    </div>
+                </div>
+
+                <div class="glass p-5 rounded-2xl shadow-sm border border-gray-100">
+                    <h2 class="text-xs font-bold text-gray-500 uppercase tracking-wider mb-3 flex justify-between items-center">
+                        Live Network Traffic <span class="w-2 h-2 bg-red-500 rounded-full pulse-dot"></span>
+                    </h2>
+                    <div class="space-y-3">
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span class="font-semibold text-gray-700">CPU Load</span><span id="cpuVal" class="text-blue-600 font-mono">45%</span></div>
+                            <div class="w-full bg-gray-100 rounded-full h-1.5"><div id="cpuBar" class="bg-blue-500 h-1.5 rounded-full transition-all duration-500" style="width: 45%"></div></div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs mb-1"><span class="font-semibold text-gray-700">Active Memory</span><span id="ramVal" class="text-indigo-600 font-mono">6.2 GB</span></div>
+                            <div class="w-full bg-gray-100 rounded-full h-1.5"><div id="ramBar" class="bg-indigo-500 h-1.5 rounded-full transition-all duration-500" style="width: 65%"></div></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="lg:col-span-3 space-y-6">
+                
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <div class="glass p-5 rounded-2xl shadow-sm border-l-4 border-blue-500 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-bold text-gray-500 uppercase tracking-wider">💰 Most Budget Friendly</p>
+                            <h3 class="text-2xl font-black text-gray-900 mt-1" id="recCheapest">AWS Architecture</h3>
+                            <p class="text-sm text-blue-600 font-semibold mt-1" id="recCheapestPrice">₹0.00 / month</p>
+                        </div>
+                        <div class="text-blue-200"><svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1.41 16.09V20h-2.67v-1.93c-1.71-.36-3.16-1.46-3.27-3.4h1.96c.1 1.05.82 1.87 2.65 1.87 1.96 0 2.4-.98 2.4-1.59 0-.83-.44-1.61-2.67-2.14-2.48-.6-4.18-1.62-4.18-3.67 0-1.72 1.39-2.84 3.11-3.21V4h2.67v1.95c1.86.45 2.79 1.86 2.85 3.39H14.3c-.05-1.11-.64-1.87-2.22-1.87-1.5 0-2.4.68-2.4 1.64 0 .84.65 1.39 2.67 1.91s4.18 1.39 4.18 3.91c-.01 1.83-1.38 2.83-3.12 3.16z"/></svg></div>
+                    </div>
+                    <div class="glass p-5 rounded-2xl shadow-sm border-l-4 border-green-500 flex items-center justify-between">
+                        <div>
+                            <p class="text-xs font-bold text-gray-500 uppercase tracking-wider">🌱 Most Eco-Friendly</p>
+                            <h3 class="text-2xl font-black text-gray-900 mt-1" id="recGreenest">GCP Architecture</h3>
+                            <p class="text-sm text-green-600 font-semibold mt-1" id="recGreenestCarbon">0 kg CO₂ / month</p>
+                        </div>
+                        <div class="text-green-200"><svg class="w-12 h-12" fill="currentColor" viewBox="0 0 24 24"><path d="M17 11c.34 0 .67.04 1 .09V6.27L10.5 3 3 6.27v4.91c0 4.54 3.2 8.79 7.5 9.82.55-.13 1.08-.32 1.6-.55-.69-.98-1.1-2.17-1.1-3.45 0-3.31 2.69-6 6-6z"/><path d="M17 13c-2.21 0-4 1.79-4 4s1.79 4 4 4 4-1.79 4-4-1.79-4-4-4zm0 6c-1.1 0-2-.9-2-2s.9-2 2-2 2 .9 2 2-.9 2-2 2z"/></svg></div>
+                    </div>
+                </div>
+
+                <div class="glass p-6 rounded-2xl shadow-sm">
+                    <h2 class="text-lg font-bold text-gray-800 mb-6 border-b pb-2">Multi-Cloud Comparative Matrix</h2>
+                    <div class="w-full h-72">
+                        <canvas id="comparisonChart"></canvas>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div id="toast" class="fixed bottom-5 right-5 bg-gray-900 text-white px-6 py-3 rounded-xl shadow-2xl font-medium text-sm toast-enter" style="pointer-events: none;">
+        ✅ Analysis Complete. Data logged.
+    </div>
+
+    <script>
+        let comparisonChart = null;
+
+        // Run automatically on load
+        window.onload = () => { 
+            runComparisonEngine(); 
+            startLiveMonitor();
+        };
+
+        function runComparisonEngine() {
+            const workload = document.getElementById('workload').value;
+            const compute = parseFloat(document.getElementById('compute').value) || 0;
+            const storageTB = parseFloat(document.getElementById('storage').value) || 0;
+            const storageGB = storageTB * 1024; // Convert TB to GB
+
+            // Base Rates (USD)
+            let computeRate = workload === 'LLM Training' ? 1.50 : (workload === 'Data Warehouse' ? 0.10 : 0.05);
+            let storageRate = workload === 'Data Warehouse' ? 0.02 : 0.08;
+            let carbonRate = workload === 'LLM Training' ? 0.005 : 0.0003;
+
+            // Provider Multipliers & Logic
+            const providers = [
+                { name: 'AWS', costMulti: 1.0, carbMulti: 1.0, color: 'rgba(245, 158, 11, 0.8)' }, // Amber
+                { name: 'GCP', costMulti: 0.9, carbMulti: 0.4, color: 'rgba(16, 185, 129, 0.8)' }, // Emerald
+                { name: 'Azure', costMulti: 1.05, carbMulti: 0.8, color: 'rgba(59, 130, 246, 0.8)' } // Blue
+            ];
+
+            let results = [];
+
+            providers.forEach(p => {
+                let costUSD = ((compute * computeRate) + (storageGB * storageRate)) * p.costMulti;
+                let costINR = costUSD * 83; // Conversion to ₹
+                let carbon = ((compute * carbonRate) + (storageGB * 0.00005)) * p.carbMulti;
+                
+                results.push({
+                    name: p.name,
+                    cost: costINR,
+                    carbon: carbon,
+                    color: p.color
+                });
+            });
+
+            // Find Winners
+            const cheapest = results.reduce((prev, curr) => prev.cost < curr.cost ? prev : curr);
+            const greenest = results.reduce((prev, curr) => prev.carbon < curr.carbon ? prev : curr);
+
+            // Update AI Recommendation UI
+            document.getElementById('recCheapest').innerText = `${cheapest.name} Architecture`;
+            document.getElementById('recCheapestPrice').innerText = `₹${cheapest.cost.toLocaleString('en-IN', {maximumFractionDigits: 0})} / month`;
+            
+            document.getElementById('recGreenest').innerText = `${greenest.name} Architecture`;
+            document.getElementById('recGreenestCarbon').innerText = `${greenest.carbon.toFixed(2)} kg CO₂ / month`;
+
+            renderChart(results);
+            showToast();
+        }
+
+        function renderChart(results) {
+            const ctx = document.getElementById('comparisonChart').getContext('2d');
+            if (comparisonChart) comparisonChart.destroy();
+            
+            comparisonChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: results.map(r => r.name),
+                    datasets: [
+                        {
+                            label: 'Estimated Cost (₹)',
+                            data: results.map(r => r.cost),
+                            backgroundColor: 'rgba(59, 130, 246, 0.8)', // Blue for Cost
+                            borderRadius: 6,
+                            yAxisID: 'y'
+                        },
+                        {
+                            label: 'Carbon Emission (kg CO₂)',
+                            data: results.map(r => r.carbon),
+                            backgroundColor: 'rgba(16, 185, 129, 0.8)', // Green for Carbon
+                            borderRadius: 6,
+                            yAxisID: 'y1'
+                        }
+                    ]
+                },
+                options: { 
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: { mode: 'index', intersect: false },
+                    scales: {
+                        y: { type: 'linear', display: true, position: 'left', title: { display: true, text: 'Cost (₹)' } },
+                        y1: { type: 'linear', display: true, position: 'right', grid: { drawOnChartArea: false }, title: { display: true, text: 'CO₂ (kg)' } },
+                    },
+                    plugins: { legend: { position: 'top' } }
+                }
+            });
+        }
+
+        // Live Mock Data Simulation (For visual effect)
+        function startLiveMonitor() {
+            setInterval(() => {
+                const newCpu = Math.floor(Math.random() * (85 - 20 + 1)) + 20;
+                const newRam = (Math.random() * (14.5 - 4.2) + 4.2).toFixed(1);
+                
+                document.getElementById('cpuVal').innerText = newCpu + '%';
+                document.getElementById('cpuBar').style.width = newCpu + '%';
+                
+                document.getElementById('ramVal').innerText = newRam + ' GB';
+                document.getElementById('ramBar').style.width = (newRam / 16 * 100) + '%';
+            }, 2500);
+        }
+
+        // Professional Toast Notification
+        function showToast() {
+            const toast = document.getElementById('toast');
+            toast.classList.add('toast-show');
+            setTimeout(() => { toast.classList.remove('toast-show'); }, 3000);
+        }
+
+        function downloadReport() {
+            const element = document.getElementById('app-container');
+            const opt = {
+                margin: 0.5,
+                filename: 'GreenCloud_Comparative_Report.pdf',
+                image: { type: 'jpeg', quality: 0.98 },
+                html2canvas: { scale: 2 },
+                jsPDF: { unit: 'in', format: 'letter', orientation: 'landscape' }
+            };
+            html2pdf().set(opt).from(element).save();
+        }
+    </script>
+</body>
+</html>
